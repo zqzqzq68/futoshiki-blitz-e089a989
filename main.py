@@ -208,22 +208,24 @@ def solve_batch(data):
 
 
 def main():
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     out_path = None
     try:
-        names = os.listdir("/input")
+        names = os.listdir(in_dir)
     except OSError:
         names = []
     ins = [name for name in names if name.endswith(".in")]
     if ins:
         name = sorted(ins)[0]
-        with open("/input/" + name, "rb") as fh:
+        with open(os.path.join(in_dir, name), "rb") as fh:
             data = fh.read()
-        out_path = "/output/" + name[:-3] + ".out"
+        out_path = os.path.join(out_dir, name[:-3] + ".out")
     else:
         data = sys.stdin.buffer.read()
     result = solve_batch(data)
     if out_path is not None:
-        os.makedirs("/output", exist_ok=True)
+        os.makedirs(out_dir, exist_ok=True)
         with open(out_path, "w") as fh:
             fh.write(result)
     else:
